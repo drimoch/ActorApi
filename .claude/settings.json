@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet --list-runtimes)",
+      "Bash(dotnet build *)",
+      "Read(//c/Users/user/AppData/Local/Temp/**)",
+      "Read(//tmp/**)",
+      "Bash(Start-Process -NoNewWindow -FilePath \"dotnet\" -ArgumentList \"run --project src/ActorApi.Api/ActorApi.Api.csproj --urls http://localhost:5100\" -RedirectStandardOutput \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\actorapi2.log\" -RedirectStandardError \"C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\actorapi2err.log\")",
+      "Bash(Start-Sleep -Seconds 6)",
+      "Bash(Write-Output \"Server launch attempted\")",
+      "Bash(curl -s http://localhost:5100/swagger/v1/swagger.json)",
+      "Bash(curl -s -H 'Authorization: Bearer testtoken123' http://localhost:5100/api/v1/actors/4eac2d16-d542-498e-8706-375ec41a17b5)",
+      "Bash(curl -s -H 'Authorization: Bearer testtoken123' http://localhost:5100/api/v1/actors/nonexistent-id)",
+      "Bash(curl -s -X POST http://localhost:5100/api/v1/actors/4eac2d16-d542-498e-8706-375ec41a17b5 -H 'Authorization: Bearer testtoken123' -H 'Content-Type: application/json' -d '{\"Name\":\"Charles Chaplin\",\"Details\":\"Updated bio\",\"Type\":\"Actor\",\"Rank\":10,\"Source\":\"IMDB\"}')",
+      "Bash(curl -s -X POST http://localhost:5100/api/v1/actors -H 'Authorization: Bearer testtoken123' -H 'Content-Type: application/json' -d '{\"Name\":\"Test Actor\",\"Details\":\"test\",\"Type\":\"Actor\",\"Rank\":2,\"Source\":\"IMDB\"}')"
+    ]
+  }
+}
